@@ -7,30 +7,25 @@
   <meta name="theme-color" content="#8B0000" />
   <title>अनुबंध सारथी | दक्षिणी क्षेत्र, अजमेर (भारतीय डाक)</title>
 
-  <!-- Fonts: Mukta (Devanagari fallback for Maku) + Roboto (for crisp numbers) -->
+  <!-- Fonts: Mukta (Devanagari fallback) + Roboto (for crisp numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
 
   <style>
-    /* Self-hosted Maku Devanagari (loads automatically when licensed .woff2 files are placed in ./fonts/) */
+    /* Self-hosted Samyak Devanagari: upload Samyak-Devanagari.ttf inside /fonts/ in your GitHub repo */
     @font-face {
-      font-family: 'Maku Devanagari';
-      src: url('./fonts/MakuDevanagari-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Maku Devanagari';
-      src: url('./fonts/MakuDevanagari-Bold.woff2') format('woff2');
-      font-weight: 700;
+      font-family: 'Samyak Devanagari';
+      src: local('Samyak Devanagari'),
+           local('Samyak-Devanagari'),
+           url('./fonts/Samyak-Devanagari.ttf') format('truetype');
+      font-weight: 100 900;
       font-style: normal;
       font-display: swap;
     }
 
     :root {
-      --font-hi: 'Maku Devanagari', 'Mukta', system-ui, -apple-system, sans-serif;
+      --font-hi: 'Samyak Devanagari', 'Mukta', system-ui, -apple-system, sans-serif;
       --font-num: 'Roboto', sans-serif;
       --post-crimson: #8B0000;
       --post-red: #C8102E;
@@ -65,7 +60,7 @@
       padding: 0;
       font-family: var(--font-hi);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       font-size: 16px;
       background-color: #EDEFF2;
       background-image:
@@ -1361,15 +1356,11 @@
   </div>
 
 <script>
-  /**********************************************************************
-   * LIVE CONFIGURATION — Wired with RO Ajmer API & Archive URLs
-   **********************************************************************/
   const APP_CONFIG = {
     API_URL: 'https://script.google.com/macros/s/AKfycbx6rTAOmHueMeRn_X9iDXt2hsXn8V_yz7-fwEyDjXXKZvs0MCzQopnswSk3G7XmcndY/exec',
     API_TOKEN: 'ANB_RO_AJMER_2026_SEC_91X',
-    DRIVE_ARCHIVE_URL: 'https://drive.google.com/drive/folders/19pDgXjldvOSdCDKURNgL3Hl8FQrTFUaW?usp=drive_link',
-    // Once live on Netlify, add your hostname e.g. ['anubandh-saarthi.netlify.app'] before obfuscating
-    ALLOWED_HOSTS: [https://anubandh-saarthi.netlify.app/],
+    DRIVE_ARCHIVE_URL: 'https://drive.google.com/drive/folders/19d489obgiZFGq0ADMoaVfCNZH-PnZGvT?usp=drive_link',
+    ALLOWED_HOSTS: ['anubandh-saarthi.netlify.app'],
     SPLASH_MS: 2800,
     CACHE_TTL_MS: 15 * 60 * 1000
   };
