@@ -1818,9 +1818,17 @@
 
   function renderAvatar(photoId, name, cls) {
     const initials = (name || 'डा').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    if (photoId && !photoId.startsWith('SAMPLE_') && photoId.length > 15) {
-      const imgUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(photoId)}&sz=w400`;
-      return `<img class="${cls}" src="${imgUrl}" alt="${esc(name)}" onerror="this.outerHTML='<div class=${cls}>${esc(initials)}</div>'" />`;
+    const raw = String(photoId || '').trim();
+
+    let imgUrl = '';
+    if (/^(\.\/|\/|https?:\/\/)/i.test(raw)) {
+      imgUrl = raw;
+    } else if (raw && !raw.startsWith('SAMPLE_') && raw.length > 15) {
+      imgUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(raw)}&sz=w240`;
+    }
+
+    if (imgUrl) {
+      return `<img class="${cls}" src="${esc(imgUrl)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=${cls}>${esc(initials)}</div>'" />`;
     }
     return `<div class="${cls}">${esc(initials)}</div>`;
   }
