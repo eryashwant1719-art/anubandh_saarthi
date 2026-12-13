@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#8B0000" />
-  <title>अनुबंध सारथी | दक्षिणी क्षेत्र, अजमेर (भारतीय डाक)</title>
+  <meta name="theme-color" content="#7A0C18" />
+  <title>अनुबंध सारथी | दक्षिणी क्षेत्र, अजमेर (India Post)</title>
 
-  <!-- Fonts: Mukta (Devanagari fallback) + Roboto (for crisp numbers) -->
+  <!-- Fonts: Mukta (clean Devanagari fallback) + Roboto (crisp numbers & English terms) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
 
   <style>
-    /* Self-hosted Samyak Devanagari: upload Samyak-Devanagari.ttf inside /fonts/ in your GitHub repo */
     @font-face {
       font-family: 'Samyak Devanagari';
       src: local('Samyak Devanagari'),
@@ -27,37 +26,26 @@
     :root {
       --font-hi: 'Samyak Devanagari', 'Mukta', system-ui, -apple-system, sans-serif;
       --font-num: 'Roboto', sans-serif;
-      --post-crimson: #8B0000;
-      --post-red: #C8102E;
-      --post-red-light: #FEF2F2;
-      --post-gold: #F59E0B;
-      --post-yellow: #FACC15;
+      --maroon-900: #5B0812;
+      --maroon-800: #7A0C18;
+      --crimson: #B91C1C;
+      --crimson-soft: #FEF2F2;
+      --gold-600: #D97706;
+      --gold-500: #F59E0B;
+      --gold-300: #FCD34D;
+      --gold-soft: #FFFBEB;
       --saffron: #FF9933;
       --india-green: #138808;
       --ink: #0F172A;
-      --slate: #475569;
+      --slate: #334155;
       --muted: #64748B;
       --surface: #FFFFFF;
-      --bg-app: #F1F5F9;
+      --bg-app: #F1F4F9;
       --border: #E2E8F0;
-      --shadow-card: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.05);
+      --shadow-card: 0 14px 32px -10px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Defensive hide for any injected Netlify badge/drawer */
-    a[href*="netlify.com"],
-    [class*="netlify-identity"],
-    [id*="netlify-drawer"],
-    iframe[src*="netlify"] {
-      display: none !important;
-      visibility: hidden !important;
-      height: 0 !important;
-      pointer-events: none !important;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -70,17 +58,16 @@
       font-size: 16px;
       background-color: #E2E8F0;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(200, 16, 46, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.1) 0%, transparent 42%);
+        radial-gradient(circle at 12% 12%, rgba(185, 28, 28, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.11) 0%, transparent 42%);
       -webkit-user-select: none;
       user-select: none;
     }
-
     input, textarea, select, button { font-family: var(--font-hi); }
     input, textarea, select { -webkit-user-select: text; user-select: text; }
     .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 
-    /* ================= 3-SECOND INDIA POST THEMATIC SPLASH ================= */
+    /* ================= 3-SECOND INDIA POST SPLASH ================= */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -93,57 +80,52 @@
       text-align: center;
       color: #FFFFFF;
       background:
-        radial-gradient(circle at 50% 28%, rgba(250, 204, 21, 0.24) 0%, transparent 52%),
-        radial-gradient(circle at 20% 85%, rgba(19, 136, 8, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 18% 85%, rgba(19, 136, 8, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 85% 15%, rgba(255, 153, 51, 0.22) 0%, transparent 42%),
-        linear-gradient(160deg, #5C060E 0%, #991B1B 48%, #7F1D1D 100%);
+        linear-gradient(160deg, #4C0510 0%, #881320 48%, #6B0F1A 100%);
       overflow: hidden;
       transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
     }
     #splashScreen.hide { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
-    .splash-pattern {
-      position: absolute; inset: -40%;
-      background-image: repeating-linear-gradient(-35deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 22px);
-      pointer-events: none;
-    }
     .splash-ring {
       position: absolute; width: 320px; height: 320px; border-radius: 50%;
-      border: 1.5px dashed rgba(250, 204, 21, 0.25);
+      border: 1.5px dashed rgba(250, 204, 21, 0.28);
       animation: spinSlow 24s linear infinite; pointer-events: none;
     }
     .splash-emblem {
       width: 112px; height: 112px; border-radius: 28px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.04));
-      border: 1.5px solid rgba(250,204,21,0.55);
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05));
+      border: 1.5px solid rgba(250,204,21,0.6);
       backdrop-filter: blur(10px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.38);
+      box-shadow: 0 22px 44px rgba(0,0,0,0.4);
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 18px;
       animation: float3D 2.4s ease-in-out infinite;
     }
     .splash-tricolor {
-      width: 100px; height: 4px; border-radius: 99px;
+      width: 108px; height: 4px; border-radius: 99px;
       background: linear-gradient(90deg, var(--saffron) 0% 33%, #FFF 33% 66%, var(--india-green) 66% 100%);
       margin: 0 auto 12px;
     }
-    .splash-title { font-size: 30px; font-weight: 800; margin: 0; }
+    .splash-title { font-size: 31px; font-weight: 800; margin: 0; letter-spacing: 0.3px; }
     .splash-motto {
       display: inline-block; margin-top: 6px; padding: 3px 14px; border-radius: 999px;
-      background: rgba(250,204,21,0.18); border: 1px solid rgba(250,204,21,0.45);
+      background: rgba(250,204,21,0.18); border: 1px solid rgba(250,204,21,0.48);
       color: #FEF08A; font-size: 14px; font-weight: 700;
     }
-    .splash-office { font-size: 14px; opacity: 0.92; margin: 10px 0 20px; max-width: 300px; line-height: 1.4; }
+    .splash-office { font-size: 14px; opacity: 0.92; margin: 10px 0 20px; max-width: 310px; line-height: 1.45; }
     .splash-progress-wrap { width: 210px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
-    .splash-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #FACC15, #FFF, #F59E0B); animation: loadBar 2.6s ease forwards; }
-    .splash-status { font-size: 12.5px; opacity: 0.85; margin-top: 9px; }
+    .splash-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #FACC15, #FFF, #F59E0B); animation: loadBar 2.5s ease forwards; }
+    .splash-status { font-size: 12.5px; opacity: 0.86; margin-top: 9px; }
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes float3D { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
     @keyframes loadBar { 0% { width: 8%; } 55% { width: 65%; } 100% { width: 100%; } }
 
-    /* ================= INSHORTS FIXED-VIEWPORT MOBILE SHELL ================= */
+    /* ================= INSHORTS MOBILE VIEWPORT SHELL ================= */
     .app-shell {
-      max-width: 500px;
+      max-width: 480px;
       width: 100%;
       height: 100dvh;
       margin: 0 auto;
@@ -152,7 +134,7 @@
       flex-direction: column;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 0 42px rgba(15, 23, 42, 0.18);
     }
 
     /* PINNED TOP ZONE (Brand + Date + Content Tabs) */
@@ -171,33 +153,32 @@
       background: #0F172A;
       color: #fff;
       padding: 6px 12px;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     #adminBar .inner { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
     .brand-bar {
-      background: linear-gradient(135deg, #6E0710 0%, #B91C1C 60%, #991B1B 100%);
+      background: linear-gradient(135deg, var(--maroon-900) 0%, var(--maroon-800) 52%, var(--crimson) 100%);
       color: #FFFFFF;
-      padding: 9px 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-logo {
       width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(145deg, #FACC15, #D97706);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.65);
     }
     .brand-title {
       margin: 0; font-size: 18px; font-weight: 800; line-height: 1.15;
-      display: flex; align-items: center; gap: 5px; white-space: nowrap;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
     }
     .live-dot {
       width: 7px; height: 7px; border-radius: 50%; background: #4ADE80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
       animation: pulseDot 1.8s infinite;
     }
     @keyframes pulseDot {
@@ -207,68 +188,51 @@
     }
     .brand-sub { font-size: 11px; color: #FEF3C7; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Compact Date Switcher inside Top Fixed Bar */
     .date-strip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
-      background: #FFFDF9;
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 10px; background: #FFFDF9; border-bottom: 1px solid var(--border);
     }
     .d-btn {
       width: 30px; height: 30px; border-radius: 8px;
       border: 1px solid var(--border); background: #F8FAFC;
-      color: var(--post-crimson); font-weight: 800; font-size: 12px;
+      color: var(--maroon-800); font-weight: 800; font-size: 12px;
       cursor: pointer; flex-shrink: 0;
     }
     .d-select {
       flex: 1; height: 30px; border-radius: 8px;
-      border: 1px solid #FECACA; background: var(--post-red-light);
-      color: var(--post-crimson); font-size: 13.5px; font-weight: 800;
+      border: 1px solid #FECACA; background: var(--crimson-soft);
+      color: var(--maroon-800); font-size: 13.5px; font-weight: 800;
       padding: 0 8px; text-align: center; outline: none;
     }
     .d-today {
       height: 30px; padding: 0 10px; border-radius: 8px; border: none;
-      background: var(--post-crimson); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, var(--maroon-800), var(--crimson));
+      color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
     .d-arch {
-      height: 30px; padding: 0 9px; border-radius: 8px;
-      border: 1px solid #FCD34D; background: #FFFBEB; color: #92400E;
-      font-size: 12px; font-weight: 800; text-decoration: none;
-      display: inline-flex; align-items: center; white-space: nowrap;
+      height: 30px; padding: 0 9px; border-radius: 9px;
+      border: 1px solid rgba(250, 204, 21, 0.65); background: rgba(255, 255, 255, 0.14);
+      color: #FEF08A; font-size: 11.5px; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
 
-    /* Hanging Content Tabs */
     .tabs-bar {
-      display: flex;
-      gap: 6px;
-      padding: 7px 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      background: #FFFFFF;
+      display: flex; gap: 6px; padding: 6px 10px;
+      overflow-x: auto; scrollbar-width: none; background: #FFFFFF;
     }
     .tabs-bar::-webkit-scrollbar { display: none; }
     .tab-pill {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      color: var(--slate);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
+      flex-shrink: 0; border: 1px solid var(--border); background: #F8FAFC;
+      color: var(--slate); padding: 4px 11px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;
     }
     .tab-pill.active {
-      background: var(--post-crimson);
-      color: #FFFFFF;
-      border-color: var(--post-crimson);
-      box-shadow: 0 3px 8px rgba(139, 0, 0, 0.25);
+      background: linear-gradient(135deg, var(--maroon-800), var(--crimson));
+      color: #FFFFFF; border-color: var(--maroon-800);
+      box-shadow: 0 3px 9px rgba(122, 12, 24, 0.28);
     }
 
-    /* ================= INSHORTS VERTICAL SNAP CONTAINER ================= */
+    /* ================= INSHORTS VERTICAL SNAP FEED ================= */
     .inshorts-feed {
       flex: 1;
       overflow-y: auto;
@@ -284,22 +248,20 @@
       min-height: 100%;
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      padding: 12px 12px 10px;
+      padding: 10px 12px 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
     }
 
-    /* Main Card Filling Each Inshorts Screen */
     .page-card {
       flex: 1;
       min-height: 0;
       background: var(--surface);
-      border-radius: 20px;
+      border-radius: 22px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
-      padding: 15px 15px 14px;
+      padding: 14px 15px 12px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -310,7 +272,6 @@
       min-height: 0;
       overflow-y: auto;
       scrollbar-width: none;
-      padding-right: 2px;
     }
     .page-card-scroll::-webkit-scrollbar { display: none; }
 
@@ -319,159 +280,153 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       flex-shrink: 0;
     }
     .slide-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      color: var(--post-crimson);
+      color: var(--maroon-800);
       display: flex;
       align-items: center;
       gap: 6px;
+      line-height: 1.25;
     }
     .slide-chip {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
-      background: var(--post-red-light);
-      color: var(--post-crimson);
+      background: var(--crimson-soft);
+      color: var(--maroon-800);
       border: 1px solid #FECACA;
+      white-space: nowrap;
     }
-
     .swipe-up-cue {
       text-align: center;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
-      padding-top: 6px;
+      padding-top: 5px;
       flex-shrink: 0;
-      letter-spacing: 0.2px;
     }
 
-    /* ================= HORIZONTAL PROGRESS BARS + LOOP CONTROLS ================= */
-    .h-bars {
+    /* ================= DEDICATED PORTRAIT FRAMES (PROPER MOBILE ASPECT) ================= */
+    .portrait-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(145deg, #FEF08A, #F59E0B, #B45309);
+      box-shadow: 0 12px 26px rgba(122, 12, 24, 0.25);
+      flex-shrink: 0;
+    }
+    .portrait-frame.silver { background: linear-gradient(145deg, #F1F5F9, #94A3B8, #475569); }
+    .portrait-frame.bronze { background: linear-gradient(145deg, #FED7AA, #D97706, #92400E); }
+    .portrait-frame-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFBEB;
+      position: relative;
+    }
+    .portrait-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
       display: flex;
-      gap: 5px;
-      margin-bottom: 11px;
-      flex-shrink: 0;
-    }
-    .h-bar {
-      flex: 1;
-      height: 5px;
-      border-radius: 99px;
-      background: #E2E8F0;
-      cursor: pointer;
-      transition: background 0.25s, transform 0.2s;
-    }
-    .h-bar.active {
-      background: linear-gradient(90deg, var(--post-crimson), var(--post-gold));
-      transform: scaleY(1.25);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--maroon-800);
+      background: linear-gradient(145deg, #FEF3C7, #FDE68A);
     }
 
-    .h-stage {
+    /* ================= SLIDE 1: PMG SIR MAHODAYA SANDESH ================= */
+    .card-pmg {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.28) 0%, transparent 48%),
+        linear-gradient(160deg, #FFFDF7 0%, #FEF3C7 100%);
+      border: 1.5px solid #F59E0B;
+    }
+    .pmg-banner-head {
+      background: linear-gradient(135deg, var(--maroon-900), var(--crimson));
+      color: #FEF08A;
+      border-radius: 14px;
+      padding: 9px 12px;
+      text-align: center;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 14px rgba(122, 12, 24, 0.22);
+      flex-shrink: 0;
+    }
+    .pmg-banner-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+    .pmg-banner-sub {
+      font-size: 11px;
+      color: #FDE68A;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .pmg-body-wrap {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
+      text-align: center;
+      gap: 10px;
       overflow-y: auto;
       scrollbar-width: none;
-      touch-action: pan-y;
     }
-    .h-stage::-webkit-scrollbar { display: none; }
-
-    .h-anim {
-      animation: hFade 0.26s ease;
+    .pmg-body-wrap::-webkit-scrollbar { display: none; }
+    .pmg-photo-size { width: 110px; height: 124px; }
+    .pmg-quote-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-left: 4px solid var(--maroon-800);
+      border-radius: 14px;
+      padding: 12px 14px;
+      width: 100%;
     }
-    @keyframes hFade {
-      from { opacity: 0.25; transform: translateX(14px); }
-      to { opacity: 1; transform: translateX(0); }
+    .pmg-quote-text {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #451A03;
+      line-height: 1.5;
     }
-
-    .h-nav-row {
+    .pmg-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
+      padding-top: 9px;
       margin-top: 8px;
-      border-top: 1px dashed var(--border);
-      flex-shrink: 0;
-    }
-    .h-nav-btn {
-      border: 1px solid #FECACA;
-      background: var(--post-red-light);
-      color: var(--post-crimson);
-      border-radius: 10px;
-      padding: 6px 13px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .h-nav-btn:active { transform: scale(0.95); }
-    .h-counter {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--slate);
-    }
-
-    /* ================= SLIDE 1: PMG QUOTE HERO ================= */
-    .card-quote {
-      background:
-        radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.35) 0%, transparent 50%),
-        linear-gradient(155deg, #FFFDF5 0%, #FEF3C7 100%);
-      border: 1.5px solid #FCD34D;
-    }
-    .quote-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-    .quote-mark {
-      font-size: 68px; line-height: 0.7; color: rgba(217, 119, 6, 0.22);
-      font-family: Georgia, serif; margin-bottom: 6px;
-    }
-    .quote-text-big {
-      font-size: 22px;
-      font-weight: 800;
-      color: #451A03;
-      line-height: 1.55;
-      margin: 0 0 14px;
-    }
-    .quote-author-line {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #78350F;
-    }
-    .quote-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(180, 83, 9, 0.28);
+      border-top: 1px dashed rgba(180, 83, 9, 0.3);
       flex-shrink: 0;
     }
     .like-btn {
       position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #FFFFFF;
-      border: 1.5px solid #F59E0B;
-      color: #92400E;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.18);
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FFFFFF; border: 1.5px solid #D97706; color: #92400E;
+      padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 10px rgba(180, 83, 9, 0.16);
+      transition: transform 0.18s;
     }
-    .like-btn.liked { background: linear-gradient(135deg, #B91C1C, #DC2626); border-color: #991B1B; color: #FFFFFF; }
+    .like-btn:active { transform: scale(0.92); }
+    .like-btn.liked { background: linear-gradient(135deg, var(--maroon-800), var(--crimson)); border-color: var(--maroon-900); color: #FFFFFF; }
     .spark-particle {
       position: absolute; pointer-events: none; font-size: 16px;
       animation: sparkBurst 0.85s ease-out forwards;
@@ -481,142 +436,128 @@
       100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3); }
     }
 
-    /* ================= SLIDE 2: WEEKLY STAR SPOTLIGHT ================= */
+    /* ================= SLIDE 2: WEEKLY STAR HALL OF FAME ================= */
     .card-weekly {
       background:
-        radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.24) 0%, transparent 48%),
-        linear-gradient(155deg, #450A0A 0%, #7F1D1D 55%, #991B1B 100%);
+        radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 48%),
+        linear-gradient(155deg, #3B060D 0%, #6E0D1B 52%, #991B1B 100%);
       color: #FFFFFF;
       border: 1.5px solid #F59E0B;
     }
     .weekly-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 9px; overflow-y: auto; scrollbar-width: none;
     }
-    .story-ring-gold {
-      padding: 4px; border-radius: 50%;
-      background: linear-gradient(135deg, #FEF08A, #F59E0B, #F97316, #FACC15);
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.42);
-    }
-    .avatar-xl {
-      width: 108px; height: 108px; border-radius: 50%; object-fit: cover;
-      border: 3px solid #450A0A; background: #FEF3C7;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 32px; font-weight: 800; color: #92400E;
+    .weekly-center::-webkit-scrollbar { display: none; }
+    .weekly-photo-size { width: 124px; height: 140px; }
+    .weekly-highlights {
+      margin: 2px 0 0; font-size: 14px; color: #FFFBEB;
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 11px 13px; border-radius: 14px; line-height: 1.5; width: 100%;
     }
 
-    /* ================= SLIDE 3: TOP 3 PERFORMERS (HORIZONTAL LOOP) ================= */
+    /* ================= HORIZONTAL PROGRESS BARS + ROTATION CONTROLS ================= */
+    .h-bars { display: flex; gap: 5px; margin-bottom: 10px; flex-shrink: 0; }
+    .h-bar {
+      flex: 1; height: 5px; border-radius: 99px; background: #E2E8F0;
+      cursor: pointer; transition: background 0.25s, transform 0.2s;
+    }
+    .h-bar.active { background: linear-gradient(90deg, var(--maroon-800), var(--gold-500)); transform: scaleY(1.2); }
+
+    .h-stage {
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column; justify-content: center;
+      overflow-y: auto; scrollbar-width: none; touch-action: pan-y;
+    }
+    .h-stage::-webkit-scrollbar { display: none; }
+    .h-anim { animation: hFade 0.26s ease; }
+    @keyframes hFade { from { opacity: 0.25; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+
+    .h-nav-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 9px; margin-top: 8px; border-top: 1px dashed var(--border); flex-shrink: 0;
+    }
+    .h-nav-btn {
+      border: 1px solid #FECACA; background: var(--crimson-soft); color: var(--maroon-800);
+      border-radius: 10px; padding: 5px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .h-nav-btn:active { transform: scale(0.95); }
+    .h-counter { font-size: 13px; font-weight: 800; color: var(--slate); }
+
+    /* ================= SLIDE 3: TOP 3 PERFORMERS ================= */
     .perf-spotlight {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      padding: 6px 4px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px;
     }
-    .story-ring-red {
-      padding: 3.5px; border-radius: 50%;
-      background: linear-gradient(135deg, #DC2626, #F59E0B);
-      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
-    }
-    .avatar-lg {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 2.5px solid #FFFFFF; background: var(--post-red-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; font-weight: 800; color: var(--post-crimson);
-    }
+    .perf-photo-size { width: 114px; height: 128px; }
     .medal-pill {
-      display: inline-block; font-size: 13px; font-weight: 800;
-      padding: 3px 12px; border-radius: 999px;
+      display: inline-block; font-size: 12.5px; font-weight: 800;
+      padding: 2px 12px; border-radius: 999px;
       background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D;
     }
     .perf-box {
-      width: 100%;
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--post-gold);
-      border-radius: 14px;
-      padding: 12px 13px;
-      font-size: 15px;
-      color: #334155;
-      text-align: left;
-      margin-top: 4px;
+      width: 100%; background: #F8FAFC; border: 1px solid var(--border);
+      border-left: 4px solid var(--gold-500); border-radius: 13px;
+      padding: 10px 12px; font-size: 14.5px; color: var(--slate); text-align: left;
     }
 
-    /* ================= SLIDE 4: DAILY TASKS (HORIZONTAL LOOP) ================= */
+    /* ================= SLIDE 4: TASKS & SLIDE 5: RULINGS ================= */
     .task-hero-box {
       background: linear-gradient(145deg, #FFFDF7, #FEFCE8);
-      border: 1px solid #FDE68A;
-      border-left: 5px solid var(--post-gold);
-      border-radius: 16px;
-      padding: 16px;
+      border: 1px solid #FDE68A; border-left: 5px solid var(--gold-500);
+      border-radius: 16px; padding: 15px;
     }
     .task-num-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #FFFFFF; font-size: 13px; font-weight: 800;
-      padding: 3px 12px; border-radius: 999px; margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #F59E0B, #B45309);
+      color: #FFFFFF; font-size: 12.5px; font-weight: 800;
+      padding: 3px 12px; border-radius: 999px; margin-bottom: 9px;
     }
     .checkin-strip {
-      margin-top: 12px;
-      background: linear-gradient(135deg, #065F46, #15803D);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      margin-top: 10px; background: linear-gradient(135deg, #065F46, #15803D);
+      color: #FFFFFF; border-radius: 14px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
     }
     .checkin-btn {
-      background: #FFFFFF; color: #065F46; border: none;
-      border-radius: 10px; padding: 7px 12px; font-size: 13.5px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
+      background: #FFFFFF; color: #065F46; border: none; border-radius: 9px;
+      padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
-    /* ================= SLIDE 5: RULINGS & BITES (HORIZONTAL LOOP) ================= */
     .bite-hero-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--post-red);
-      border-radius: 16px;
-      padding: 16px;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson); border-radius: 16px; padding: 15px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     .cat-pill {
-      display: inline-block; font-size: 12px; font-weight: 800;
+      display: inline-block; font-size: 11.5px; font-weight: 800;
       background: #EFF6FF; color: #1D4ED8; padding: 2px 10px; border-radius: 999px;
     }
     .btn-pair { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .chip-btn {
-      text-decoration: none; font-size: 13.5px; font-weight: 800;
-      padding: 7px 14px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px;
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      padding: 7px 13px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px;
     }
-    .chip-view { background: var(--post-red-light); color: var(--post-crimson); border: 1px solid #FECACA; }
+    .chip-view { background: var(--crimson-soft); color: var(--maroon-800); border: 1px solid #FECACA; }
     .chip-dl { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
 
     /* ================= SLIDE 6: EMPLOYEE VOICE & FORMS HUB ================= */
-    .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; }
     .voice-tile {
-      border: 1px solid var(--border); border-radius: 14px; padding: 11px 6px;
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px;
       background: #F8FAFC; text-align: center; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: transform 0.16s;
     }
+    .voice-tile:active { transform: scale(0.95); }
     .tile-orb {
       width: 40px; height: 40px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; font-size: 19px;
-      color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 19px; color: #fff;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.16);
     }
     .orb-green { background: linear-gradient(145deg, #22C55E, #15803D); }
     .orb-blue  { background: linear-gradient(145deg, #3B82F6, #1D4ED8); }
     .orb-red   { background: linear-gradient(145deg, #EF4444, #B91C1C); }
-    .tile-lbl { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .tile-lbl { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.2; }
 
     .ext-form-card {
       background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px;
@@ -625,95 +566,84 @@
       text-decoration: none; color: inherit;
     }
 
-    /* ================= PINNED BOTTOM 10-SEC TWO-LINER TICKER + QUICK BAR ================= */
-    .bottom-fixed {
+    /* ================= SEPARATE ROUNDED 10-SEC NEWS BOX (NO RUNNING STRIP) ================= */
+    .bottom-dock-wrap {
       flex-shrink: 0;
       z-index: 60;
-      background: #0F172A;
-      color: #FFFFFF;
-      border-top: 2px solid var(--post-gold);
-      box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.25);
+      padding: 6px 10px 8px;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
-    .ticker-wrap {
-      padding: 8px 12px 7px;
-      position: relative;
+    .news-rounded-box {
+      background: linear-gradient(135deg, #FFFDF5 0%, #FEF3C7 100%);
+      border: 1.5px solid #D97706;
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.14);
       cursor: pointer;
     }
-    .ticker-top {
+    .news-box-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 3px;
     }
-    .ticker-badge {
+    .news-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 11px;
       font-weight: 800;
-      background: var(--post-red);
-      color: #FFFFFF;
-      padding: 1px 8px;
+      background: var(--maroon-800);
+      color: #FEF08A;
+      padding: 1px 9px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
     }
-    .ticker-meta {
+    .news-idx-pill {
       font-size: 11px;
-      color: #94A3B8;
-      font-weight: 700;
+      font-weight: 800;
+      color: #92400E;
+      background: rgba(217, 119, 6, 0.14);
+      padding: 1px 7px;
+      border-radius: 999px;
     }
-    .ticker-text {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #F8FAFC;
+    .news-two-liner {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1E293B;
       line-height: 1.38;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 37px;
-      animation: tickerIn 0.45s ease;
+      min-height: 35px;
+      animation: newsFade 0.45s ease;
     }
-    @keyframes tickerIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes newsFade {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .ticker-progress-track {
-      height: 2.5px;
-      background: rgba(255, 255, 255, 0.14);
-      width: 100%;
-      overflow: hidden;
-    }
-    .ticker-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #FACC15, #F59E0B);
-    }
-    .ticker-progress-fill.run {
-      animation: tickerBar 10s linear forwards;
-    }
-    @keyframes tickerBar {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
 
-    .quick-action-bar {
+    .quick-dock {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #1E293B;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 6px;
     }
     .qa-btn {
-      background: none;
-      border: none;
-      color: #E2E8F0;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #334155;
+      border-radius: 12px;
       padding: 7px 4px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
     }
-    .qa-btn:active { background: rgba(255,255,255,0.08); color: #FACC15; }
+    .qa-btn:active { background: var(--maroon-800); color: #FEF08A; }
 
     /* ================= BOTTOM-SHEET MODALS ================= */
     .modal-backdrop {
@@ -723,7 +653,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: #FFFFFF; width: 100%; max-width: 500px; max-height: 90dvh;
+      background: #FFFFFF; width: 100%; max-width: 480px; max-height: 90dvh;
       overflow-y: auto; border-top-left-radius: 24px; border-top-right-radius: 24px;
       padding: 14px 18px 24px; box-shadow: 0 -10px 35px rgba(0,0,0,0.28);
     }
@@ -732,7 +662,7 @@
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;
     }
-    .modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--post-crimson); }
+    .modal-head h3 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--maroon-800); }
     .close-btn { background: #F1F5F9; border: none; border-radius: 10px; width: 34px; height: 34px; font-size: 20px; cursor: pointer; }
     .saved-emp-chip {
       background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px;
@@ -741,28 +671,27 @@
     .emp-fields-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
     .emp-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .fg { margin-bottom: 9px; }
-    .fg label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+    .fg label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 3px; color: var(--ink); }
     .fg input, .fg select, .fg textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 14.5px; background: #fff; outline: none;
+      width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 14px; background: #fff; outline: none;
     }
-    .fg textarea { min-height: 74px; resize: vertical; }
+    .fg textarea { min-height: 72px; resize: vertical; }
     .btn-submit {
-      width: 100%; background: linear-gradient(135deg, var(--post-crimson), var(--post-red));
+      width: 100%; background: linear-gradient(135deg, var(--maroon-800), var(--crimson));
       color: #fff; border: none; border-radius: 12px; padding: 11px;
-      font-size: 15.5px; font-weight: 800; cursor: pointer; margin-top: 4px;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px;
     }
     .btn-submit:disabled { opacity: 0.6; }
-    .status-box { padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; margin-top: 10px; display: none; }
+    .status-box { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; margin-top: 10px; display: none; }
     .status-box.ok { display: block; background: #F0FDF4; color: #15803D; border: 1px solid #86EFAC; }
     .status-box.err { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
-    .empty-msg { text-align: center; padding: 20px; color: var(--muted); font-size: 14.5px; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 14px; }
+    .empty-msg { text-align: center; padding: 18px; color: var(--muted); font-size: 14px; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 14px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= 3-SECOND INDIA POST THEMATIC SPLASH ================= -->
-  <div id="splashScreen" role="status" aria-label="लोड हो रहा है">
-    <div class="splash-pattern"></div>
+  <!-- ================= 3-SECOND INDIA POST SPLASH ================= -->
+  <div id="splashScreen" role="status" aria-label="Loading">
     <div class="splash-ring"></div>
     <div class="splash-emblem">
       <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
@@ -775,16 +704,16 @@
         <path d="M4 37H30L24 43H10L4 37Z" fill="#FDE68A" opacity="0.75"/>
         <path d="M10 48H32L26 54H15L10 48Z" fill="#FFF" opacity="0.6"/>
         <rect x="26" y="21" width="46" height="36" rx="7" fill="url(#goldGrad)"/>
-        <path d="M28 24L49 41L70 24" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 24L49 41L70 24" stroke="#7A0C18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="49" cy="41" r="5" fill="#991B1B" stroke="#FEF08A" stroke-width="2"/>
       </svg>
     </div>
     <div class="splash-tricolor"></div>
     <h1 class="splash-title">अनुबंध सारथी</h1>
     <div class="splash-motto">📮 डाक सेवा • जन सेवा</div>
-    <p class="splash-office"><strong>भारतीय डाक विभाग</strong><br/>पोस्टमास्टर जनरल कार्यालय, दक्षिणी क्षेत्र, अजमेर</p>
+    <p class="splash-office"><strong>भारतीय डाक विभाग (India Post)</strong><br/>पोस्टमास्टर जनरल कार्यालय, दक्षिणी क्षेत्र, अजमेर</p>
     <div class="splash-progress-wrap"><div class="splash-progress-bar"></div></div>
-    <div class="splash-status" id="splashStatus">आज के दैनिक अपडेट्स तैयार हो रहे हैं...</div>
+    <div class="splash-status" id="splashStatus">आज के दैनिक अपडेट्स लोड हो रहे हैं...</div>
   </div>
 
   <!-- ================= INSHORTS MOBILE SHELL ================= -->
@@ -795,10 +724,10 @@
       <div class="tricolor-line"></div>
       <div id="adminBar">
         <div class="inner">
-          <span><strong>RO एडमिन</strong></span>
+          <span><strong>RO Admin Mode</strong></span>
           <div style="display:flex; gap:6px;">
-            <button class="d-today" style="height:26px;font-size:11.5px;" onclick="copyWhatsAppUpdate()">📋 व्हाट्सएप कॉपी</button>
-            <button class="d-today" style="height:26px;font-size:11.5px;background:#334155;" onclick="loadPortalData(true)">🔄 रिफ्रेश</button>
+            <button class="d-today" style="height:26px;font-size:11.5px;" onclick="copyWhatsAppUpdate()">📋 Copy WhatsApp</button>
+            <button class="d-today" style="height:26px;font-size:11.5px;background:#334155;" onclick="loadPortalData(true)">🔄 Refresh</button>
           </div>
         </div>
       </div>
@@ -807,61 +736,65 @@
         <div class="brand-left">
           <div class="brand-logo">
             <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
-              <rect x="10" y="16" width="44" height="32" rx="6" fill="#7F1D1D"/>
+              <rect x="10" y="16" width="44" height="32" rx="6" fill="#7A0C18"/>
               <path d="M13 19L32 35L51 19" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div style="min-width:0;">
             <h1 class="brand-title">अनुबंध सारथी <span class="live-dot"></span></h1>
-            <p class="brand-sub">भारतीय डाक • दक्षिणी क्षेत्र, अजमेर</p>
+            <p class="brand-sub">India Post • Southern Region, Ajmer</p>
           </div>
         </div>
-        <a id="headerArchiveLink" href="#" target="_blank" rel="noopener" class="d-arch">📁 आर्काइव</a>
+        <a id="headerArchiveLink" href="#" target="_blank" rel="noopener" class="d-arch">📁 Archive</a>
       </header>
 
       <div class="date-strip">
-        <button class="d-btn" onclick="stepDate(1)" aria-label="पिछली तिथि">◀</button>
+        <button class="d-btn" onclick="stepDate(1)" aria-label="Previous Date">◀</button>
         <select id="dateSelect" class="d-select" onchange="onDateChange()"></select>
-        <button class="d-btn" onclick="stepDate(-1)" aria-label="अगली तिथि">▶</button>
-        <button class="d-today" onclick="goLatestDate()">आज</button>
+        <button class="d-btn" onclick="stepDate(-1)" aria-label="Next Date">▶</button>
+        <button class="d-today" onclick="goLatestDate()">Today</button>
       </div>
 
-      <nav class="tabs-bar" id="tabsBar" aria-label="कंटेंट टैब्स">
-        <button class="tab-pill active" data-target="slideQuote" onclick="jumpToSlide('slideQuote')">✨ सुविचार</button>
-        <button class="tab-pill" data-target="slideWeekly" onclick="jumpToSlide('slideWeekly')">👑 साप्ताहिक</button>
-        <button class="tab-pill" data-target="slidePerformers" onclick="jumpToSlide('slidePerformers')">🏆 शीर्ष 3</button>
-        <button class="tab-pill" data-target="slideTasks" onclick="jumpToSlide('slideTasks')">🎯 कार्य</button>
-        <button class="tab-pill" data-target="slideRulings" onclick="jumpToSlide('slideRulings')">📘 नियम बाइट्स</button>
-        <button class="tab-pill" data-target="slideForms" onclick="jumpToSlide('slideForms')">📝 संवाद एवं फॉर्म</button>
+      <nav class="tabs-bar" id="tabsBar" aria-label="Page Sections">
+        <button class="tab-pill active" data-target="slideQuote" onclick="jumpToSlide('slideQuote')">✨ PMG संदेश</button>
+        <button class="tab-pill" data-target="slideWeekly" onclick="jumpToSlide('slideWeekly')">👑 Weekly Star</button>
+        <button class="tab-pill" data-target="slidePerformers" onclick="jumpToSlide('slidePerformers')">🏆 Top 3</button>
+        <button class="tab-pill" data-target="slideTasks" onclick="jumpToSlide('slideTasks')">🎯 आज के कार्य</button>
+        <button class="tab-pill" data-target="slideRulings" onclick="jumpToSlide('slideRulings')">📘 Rulings</button>
+        <button class="tab-pill" data-target="slideForms" onclick="jumpToSlide('slideForms')">📝 Forms Hub</button>
       </nav>
     </div>
 
     <!-- VERTICAL INSHORTS SNAP FEED -->
     <main class="inshorts-feed" id="inshortsFeed">
 
-      <!-- SLIDE 1: PMG SIR'S DAILY QUOTE -->
+      <!-- SLIDE 1: POSTMASTER GENERAL SH. DINESH KUMAR SHARMA'S MESSAGE -->
       <section class="snap-page" id="slideQuote">
-        <div class="page-card card-quote">
-          <div class="slide-head">
-            <h2 class="slide-title" style="color:#92400E;">✨ पीएमजी महोदय का संदेश</h2>
-            <span class="slide-chip" id="quoteDateChip" style="background:#FFFBEB;color:#92400E;border-color:#FCD34D;"></span>
+        <div class="page-card card-pmg">
+          <div class="pmg-banner-head">
+            <h2 class="pmg-banner-title">पोस्टमास्टर जनरल महोदय श्री दिनेश कुमार शर्मा का संदेश</h2>
+            <div class="pmg-banner-sub" id="quoteDateChip"></div>
           </div>
-          <div class="quote-center">
-            <div id="errorBanner" class="empty-msg" style="display:none;color:#991B1B;border-color:#FCA5A5;margin-bottom:10px;"></div>
-            <div class="quote-mark">“</div>
-            <p class="quote-text-big" id="quoteText">आज का प्रेरणादायी संदेश लोड हो रहा है...</p>
-            <div class="quote-author-line" id="quoteAuthor"></div>
+
+          <div class="pmg-body-wrap">
+            <div id="errorBanner" class="empty-msg" style="display:none;color:#991B1B;border-color:#FCA5A5;width:100%;"></div>
+            <div id="pmgPhotoSlot"></div>
+            <div class="pmg-quote-box">
+              <p class="pmg-quote-text" id="quoteText">आज का प्रेरणादायी संदेश लोड हो रहा है...</p>
+            </div>
+            <div style="font-size:12.5px;font-weight:800;color:#78350F;" id="quoteAuthor"></div>
           </div>
-          <div class="quote-bottom">
-            <span style="font-size:12.5px;color:#92400E;font-weight:700;">अजमेर क्षेत्र प्रेरणा</span>
+
+          <div class="pmg-foot">
+            <span style="font-size:12px;color:#92400E;font-weight:700;">✨ Daily Motivation</span>
             <button class="like-btn" id="likeBtn" onclick="handleQuoteLike()">
               <span>❤️</span>
-              <span id="likeLabel">पसंद करें</span>
+              <span id="likeLabel">Like करें</span>
               <span class="num" id="likeCount">0</span>
             </button>
           </div>
         </div>
-        <div class="swipe-up-cue">⬆️ अगले पेज के लिए ऊपर स्वाइप करें</div>
+        <div class="swipe-up-cue">⬆️ अगले सेक्शन (Weekly Star) के लिए ऊपर स्वाइप करें</div>
       </section>
 
       <!-- SLIDE 2: WEEKLY TOP PERFORMER -->
@@ -873,14 +806,14 @@
           </div>
           <div class="weekly-center" id="weeklyContainer"></div>
         </div>
-        <div class="swipe-up-cue">⬆️ गत दिवस के शीर्ष 3 प्रदर्शनकर्ता देखें</div>
+        <div class="swipe-up-cue">⬆️ गत दिवस के Top 3 Performers देखने के लिए स्वाइप करें</div>
       </section>
 
       <!-- SLIDE 3: TOP 3 DAILY PERFORMERS (HORIZONTAL ROTATION + BARS) -->
       <section class="snap-page" id="slidePerformers">
         <div class="page-card">
           <div class="slide-head">
-            <h2 class="slide-title">🏆 गत दिवस के शीर्ष <span class="num">3</span> सितारे</h2>
+            <h2 class="slide-title">🏆 गत दिवस के Top <span class="num">3</span> Performers</h2>
             <span class="slide-chip" id="perfDateTag"></span>
           </div>
           <div class="h-bars" id="bars_performers"></div>
@@ -891,7 +824,7 @@
             <button class="h-nav-btn" onclick="rotateCarousel('performers', 1)">अगला ▶</button>
           </div>
         </div>
-        <div class="swipe-up-cue">⬅️ बाएँ/दाएँ स्वाइप करें • ⬆️ आज के कार्य देखें</div>
+        <div class="swipe-up-cue">⬅️ बाएँ/दाएँ स्वाइप करें • ⬆️ आज के अनुबंध कार्य देखें</div>
       </section>
 
       <!-- SLIDE 4: AAJ KE ANUBANDH KARYA (HORIZONTAL ROTATION + BARS) -->
@@ -899,16 +832,16 @@
         <div class="page-card">
           <div class="slide-head">
             <h2 class="slide-title">🎯 आज के अनुबंध कार्य</h2>
-            <span class="slide-chip">दैनिक लक्ष्य</span>
+            <span class="slide-chip">Daily Mission</span>
           </div>
           <div class="h-bars" id="bars_tasks"></div>
           <div class="h-stage" id="stage_tasks"></div>
           <div class="checkin-strip">
-            <div style="font-size:13px;line-height:1.3;">
-              <strong>✅ कल के कार्य की रिपोर्ट</strong><br/>
-              <span style="opacity:0.9;">किए गए कार्य व लाभ दर्ज करें</span>
+            <div style="font-size:12.5px;line-height:1.3;">
+              <strong>✅ कल के Task की Report</strong><br/>
+              <span style="opacity:0.92;">किए गए कार्य व प्राप्त लाभ दर्ज करें</span>
             </div>
-            <button class="checkin-btn" onclick="openFormModal('taskModal')">रिपोर्ट भरें →</button>
+            <button class="checkin-btn" onclick="openFormModal('taskModal')">Task Report →</button>
           </div>
           <div class="h-nav-row">
             <button class="h-nav-btn" onclick="rotateCarousel('tasks', -1)">◀ पिछला</button>
@@ -916,15 +849,15 @@
             <button class="h-nav-btn" onclick="rotateCarousel('tasks', 1)">अगला ▶</button>
           </div>
         </div>
-        <div class="swipe-up-cue">⬅️ बाएँ/दाएँ स्वाइप करें • ⬆️ नियम एवं जानकारी बाइट्स</div>
+        <div class="swipe-up-cue">⬅️ बाएँ/दाएँ स्वाइप करें • ⬆️ General Rulings & Info Bites</div>
       </section>
 
       <!-- SLIDE 5: RULINGS & INFO BITES (HORIZONTAL ROTATION + BARS) -->
       <section class="snap-page" id="slideRulings">
         <div class="page-card">
           <div class="slide-head">
-            <h2 class="slide-title">📘 नियम एवं जानकारी बाइट्स</h2>
-            <span class="slide-chip">पढ़ें व डाउनलोड</span>
+            <h2 class="slide-title">📘 Rulings & Info Bites</h2>
+            <span class="slide-chip">View / Download</span>
           </div>
           <div class="h-bars" id="bars_rulings"></div>
           <div class="h-stage" id="stage_rulings"></div>
@@ -934,151 +867,149 @@
             <button class="h-nav-btn" onclick="rotateCarousel('rulings', 1)">अगला ▶</button>
           </div>
         </div>
-        <div class="swipe-up-cue">⬅️ बाएँ/दाएँ स्वाइप करें • ⬆️ संवाद एवं गूगल फॉर्म केंद्र</div>
+        <div class="swipe-up-cue">⬅️ बाएँ/दाएँ स्वाइप करें • ⬆️ संवाद एवं Google Forms Hub</div>
       </section>
 
-      <!-- SLIDE 6: EMPLOYEE VOICE, COMPLAINTS & FORMS HUB -->
+      <!-- SLIDE 6: EMPLOYEE VOICE, COMPLAINTS & GOOGLE FORMS HUB -->
       <section class="snap-page" id="slideForms">
         <div class="page-card">
           <div class="slide-head">
-            <h2 class="slide-title">📝 संवाद एवं फॉर्म केंद्र</h2>
-            <span class="slide-chip">सीधा RO अजमेर</span>
+            <h2 class="slide-title">📝 संवाद एवं Google Forms Hub</h2>
+            <span class="slide-chip">Direct to RO Ajmer</span>
           </div>
           <div class="page-card-scroll">
             <div class="voice-grid">
               <button class="voice-tile" onclick="openFormModal('taskModal')">
                 <div class="tile-orb orb-green">✅</div>
-                <span class="tile-lbl">कार्य प्रगति<br/>रिपोर्ट</span>
+                <span class="tile-lbl">Task Report<br/>(कार्य रिपोर्ट)</span>
               </button>
               <button class="voice-tile" onclick="openFormModal('ideaModal')">
                 <div class="tile-orb orb-blue">💡</div>
-                <span class="tile-lbl">सुझाव /<br/>नवाचार</span>
+                <span class="tile-lbl">Idea / सुझाव<br/>साझा करें</span>
               </button>
               <button class="voice-tile" onclick="openFormModal('issueModal')">
                 <div class="tile-orb orb-red">🛠️</div>
-                <span class="tile-lbl">समस्या /<br/>शिकायत</span>
+                <span class="tile-lbl">Issue / शिकायत<br/>(Ticket ID)</span>
               </button>
             </div>
             <div id="extFormsWrap" style="display:none;">
-              <div style="font-size:13.5px;font-weight:800;color:var(--slate);margin:4px 0 8px;">🔗 विभागीय गूगल फॉर्म लिंक</div>
+              <div style="font-size:13px;font-weight:800;color:var(--slate);margin:4px 0 8px;">🔗 विभागीय Google Forms (एक क्लिक में भरें)</div>
               <div id="formsHubContainer"></div>
             </div>
-            <a id="driveArchiveStrip" href="#" target="_blank" rel="noopener" class="ext-form-card" style="background:#FFFBEB;border-color:#FCD34D;">
-              <div style="font-size:13.5px;font-weight:800;color:#92400E;">📂 पुरानी तिथियों का Google Drive आर्काइव</div>
+            <a id="driveArchiveStrip" href="#" target="_blank" rel="noopener" class="ext-form-card" style="background:#FFFBEB;border-color:#F59E0B;">
+              <div style="font-size:13.5px;font-weight:800;color:#92400E;">📂 पुरानी तिथियों का Google Drive Archive</div>
               <span style="font-weight:900;color:#92400E;">↗</span>
             </a>
           </div>
         </div>
-        <div class="swipe-up-cue">📮 अनुबंध सारथी • दक्षिणी क्षेत्र, अजमेर (भारतीय डाक)</div>
+        <div class="swipe-up-cue">📮 अनुबंध सारथी • दक्षिणी क्षेत्र, अजमेर (India Post)</div>
       </section>
 
     </main>
 
-    <!-- PINNED BOTTOM: 10-SECOND TWO-LINER NEWS TICKER + QUICK ACTIONS -->
-    <footer class="bottom-fixed">
-      <div class="ticker-progress-track">
-        <div class="ticker-progress-fill" id="tickerBar"></div>
-      </div>
-      <div class="ticker-wrap" onclick="nextTickerItem()" title="अगली सूचना के लिए टैप करें">
-        <div class="ticker-top">
-          <span class="ticker-badge" id="tickerTag">📢 ताज़ा सूचना</span>
-          <span class="ticker-meta num" id="tickerCounter">1 / 1</span>
+    <!-- SEPARATE ROUNDED 10-SEC NEWS BOX (NO RUNNING BAR) + QUICK DOCK -->
+    <footer class="bottom-dock-wrap">
+      <div class="news-rounded-box" onclick="nextTickerItem()" title="अगली सूचना देखने के लिए टैप करें">
+        <div class="news-box-top">
+          <span class="news-tag-pill" id="tickerTag">📢 ताज़ा सूचना</span>
+          <span class="news-idx-pill num" id="tickerCounter">1 / 1</span>
         </div>
-        <div class="ticker-text" id="tickerText">अजमेर क्षेत्र के सभी डाकघरों में आज के अनुबंध लक्ष्य समय पर पूर्ण करें।</div>
+        <div class="news-two-liner" id="tickerText">अजमेर क्षेत्र के सभी डाकघरों में आज के अनुबंध लक्ष्य समय पर पूर्ण करें।</div>
       </div>
-      <div class="quick-action-bar">
-        <button class="qa-btn" onclick="openFormModal('taskModal')">✅ कार्य रिपोर्ट</button>
-        <button class="qa-btn" onclick="openFormModal('ideaModal')">💡 सुझाव</button>
-        <button class="qa-btn" onclick="openFormModal('issueModal')">🛠️ शिकायत</button>
+
+      <div class="quick-dock">
+        <button class="qa-btn" onclick="openFormModal('taskModal')">✅ Task Report</button>
+        <button class="qa-btn" onclick="openFormModal('ideaModal')">💡 Idea / सुझाव</button>
+        <button class="qa-btn" onclick="openFormModal('issueModal')">🛠️ Complaint</button>
       </div>
     </footer>
   </div>
 
-  <!-- ================= BOTTOM-SHEET MODAL 1: TASK OUTCOME ================= -->
+  <!-- ================= MODAL 1: TASK REPORT ================= -->
   <div class="modal-backdrop" id="taskModal" onclick="backdropClose(event,'taskModal')">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="modal-head">
-        <h3>✅ कल के कार्य की प्रगति रिपोर्ट</h3>
+        <h3>✅ कल के कार्य की प्रगति (Task Report)</h3>
         <button class="close-btn" onclick="closeModal('taskModal')">×</button>
       </div>
       <div id="empSlot_task"></div>
-      <div class="fg"><label>कार्य की तिथि *</label><input type="date" id="taskDateInput" class="num" /></div>
+      <div class="fg"><label>Task Date (कार्य की तिथि) *</label><input type="date" id="taskDateInput" class="num" /></div>
       <div class="fg">
-        <label>कार्य पूर्णता की स्थिति *</label>
+        <label>Completion Status (स्थिति) *</label>
         <select id="taskStatusInput">
           <option value="All Completed">सभी कार्य पूर्ण किए (All Completed)</option>
-          <option value="Partially Completed">आंशिक रूप से पूर्ण (Partially Completed)</option>
-          <option value="Not Undertaken">कार्य नहीं हो सका (Not Undertaken)</option>
+          <option value="Partially Completed">आंशिक पूर्ण (Partially Completed)</option>
+          <option value="Not Undertaken">नहीं हो सका (Not Undertaken)</option>
         </select>
       </div>
-      <div class="fg"><label>आपने कौन-कौन से कार्य किए? *</label><textarea id="taskDoneInput" placeholder="किए गए कार्यों का संक्षिप्त विवरण लिखें..."></textarea></div>
-      <div class="fg"><label>इस कार्य से डाकघर / ग्राहकों को क्या लाभ मिला? *</label><textarea id="taskBenefitInput" placeholder="नए POSB/TD खाते, थोक पार्सल बुकिंग, PLI लीड या ग्राहक संतुष्टि..."></textarea></div>
-      <button class="btn-submit" id="taskBtn" onclick="submitForm('task')">रिपोर्ट सबमिट करें</button>
+      <div class="fg"><label>किए गए कार्य (Tasks Completed) *</label><textarea id="taskDoneInput" placeholder="आपने कौन-कौन से कार्य किए?"></textarea></div>
+      <div class="fg"><label>डाकघर / ग्राहकों को क्या लाभ मिला? (Benefits) *</label><textarea id="taskBenefitInput" placeholder="नए POSB/TD खाते, थोक पार्सल बुकिंग, PLI लीड आदि..."></textarea></div>
+      <button class="btn-submit" id="taskBtn" onclick="submitForm('task')">Submit Task Report</button>
       <div class="status-box" id="taskStatus"></div>
     </div>
   </div>
 
-  <!-- ================= BOTTOM-SHEET MODAL 2: IDEAS & SUGGESTIONS ================= -->
+  <!-- ================= MODAL 2: IDEAS & SUGGESTIONS ================= -->
   <div class="modal-backdrop" id="ideaModal" onclick="backdropClose(event,'ideaModal')">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="modal-head">
-        <h3>💡 उपयोगी सुझाव / नवाचार भेजें</h3>
+        <h3>💡 Idea / सुझाव साझा करें</h3>
         <button class="close-btn" onclick="closeModal('ideaModal')">×</button>
       </div>
       <div id="empSlot_idea"></div>
       <div class="fg">
-        <label>सुझाव का विषय *</label>
+        <label>Category (विषय) *</label>
         <select id="ideaCategoryInput">
-          <option value="Anubandh Drive">अनुबंध अभियान (Anubandh Drive)</option>
-          <option value="POSB & Savings">बचत बैंक (POSB & Savings)</option>
-          <option value="Mails & Parcel">डाक एवं पार्सल (Mails & Parcel)</option>
-          <option value="PLI / RPLI">डाक जीवन बीमा (PLI / RPLI)</option>
-          <option value="IT & APT">आईटी एवं एपीटी (IT & APT)</option>
-          <option value="Customer Service">ग्राहक सेवा (Customer Service)</option>
-          <option value="Other">अन्य (Other)</option>
+          <option value="Anubandh Drive">Anubandh Drive (अनुबंध अभियान)</option>
+          <option value="POSB & Savings">POSB & Savings (बचत बैंक)</option>
+          <option value="Mails & Parcel">Mails & Parcel (डाक व पार्सल)</option>
+          <option value="PLI / RPLI">PLI / RPLI (डाक जीवन बीमा)</option>
+          <option value="IT & APT">IT & APT Operations</option>
+          <option value="Customer Service">Customer Service (ग्राहक सेवा)</option>
+          <option value="Other">Other (अन्य)</option>
         </select>
       </div>
-      <div class="fg"><label>आपका सुझाव / विचार *</label><textarea id="ideaDetailsInput" placeholder="विस्तार से लिखें कि क्या सुधार किया जा सकता है..."></textarea></div>
-      <div class="fg"><label>सभी कर्मचारियों / विभाग को संभावित लाभ</label><textarea id="ideaBenefitInput" placeholder="इस सुझाव से कार्य या व्यवसाय में क्या सुधार होगा?"></textarea></div>
-      <button class="btn-submit" id="ideaBtn" onclick="submitForm('idea')">सुझाव दर्ज करें</button>
+      <div class="fg"><label>आपका सुझाव / Idea *</label><textarea id="ideaDetailsInput" placeholder="विस्तार से लिखें कि क्या सुधार किया जा सकता है..."></textarea></div>
+      <div class="fg"><label>Expected Benefit (संभावित लाभ)</label><textarea id="ideaBenefitInput" placeholder="सभी कर्मचारियों / विभाग को इससे क्या फायदा होगा?"></textarea></div>
+      <button class="btn-submit" id="ideaBtn" onclick="submitForm('idea')">Submit Idea</button>
       <div class="status-box" id="ideaStatus"></div>
     </div>
   </div>
 
-  <!-- ================= BOTTOM-SHEET MODAL 3: ISSUES & COMPLAINTS ================= -->
+  <!-- ================= MODAL 3: ISSUES & COMPLAINTS ================= -->
   <div class="modal-backdrop" id="issueModal" onclick="backdropClose(event,'issueModal')">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="modal-head">
-        <h3>🛠️ समस्या / शिकायत दर्ज करें</h3>
+        <h3>🛠️ Issue / शिकायत दर्ज करें</h3>
         <button class="close-btn" onclick="closeModal('issueModal')">×</button>
       </div>
       <div id="empSlot_issue"></div>
       <div class="fg">
-        <label>समस्या का प्रकार *</label>
+        <label>Issue Type (समस्या का प्रकार) *</label>
         <select id="issueTypeInput">
-          <option value="IT / Hardware / Network">आईटी / हार्डवेयर / नेटवर्क</option>
-          <option value="APT / CSI / Finacle">APT / CSI / Finacle प्रणाली</option>
-          <option value="POSB / IPPB Operations">POSB / IPPB संचालन</option>
-          <option value="Mails / Parcel Logistics">डाक एवं पार्सल संचालन</option>
-          <option value="HR / Establishment">कार्मिक / स्थापना (HR)</option>
-          <option value="Infrastructure / Supplies">भवन / सामग्री आपूर्ति</option>
-          <option value="Other">अन्य</option>
+          <option value="IT / Hardware / Network">IT / Hardware / Network</option>
+          <option value="APT / CSI / Finacle">APT / CSI / Finacle</option>
+          <option value="POSB / IPPB Operations">POSB / IPPB Operations</option>
+          <option value="Mails / Parcel Logistics">Mails / Parcel Logistics</option>
+          <option value="HR / Establishment">HR / Establishment</option>
+          <option value="Infrastructure / Supplies">Infrastructure / Supplies</option>
+          <option value="Other">Other</option>
         </select>
       </div>
       <div class="fg">
-        <label>प्राथमिकता (Priority) *</label>
+        <label>Priority (प्राथमिकता) *</label>
         <select id="issuePriorityInput">
-          <option value="Medium">मध्यम (Medium)</option>
-          <option value="High">उच्च (High)</option>
-          <option value="Urgent">अति आवश्यक (Urgent)</option>
-          <option value="Low">सामान्य (Low)</option>
+          <option value="Medium">Medium (मध्यम)</option>
+          <option value="High">High (उच्च)</option>
+          <option value="Urgent">Urgent (अति आवश्यक)</option>
+          <option value="Low">Low (सामान्य)</option>
         </select>
       </div>
-      <div class="fg"><label>समस्या का पूरा विवरण *</label><textarea id="issueDescInput" placeholder="कृपया एरर मैसेज, उपकरण विवरण या समस्या स्पष्ट रूप से लिखें..."></textarea></div>
-      <button class="btn-submit" id="issueBtn" onclick="submitForm('issue')">शिकायत दर्ज करें एवं Ticket ID पाएं</button>
+      <div class="fg"><label>Issue Description (समस्या का पूरा विवरण) *</label><textarea id="issueDescInput" placeholder="Error message, device या समस्या स्पष्ट रूप से लिखें..."></textarea></div>
+      <button class="btn-submit" id="issueBtn" onclick="submitForm('issue')">Submit & Get Ticket ID</button>
       <div class="status-box" id="issueStatus"></div>
     </div>
   </div>
@@ -1088,10 +1019,11 @@
     API_URL: 'https://script.google.com/macros/s/AKfycbx6rTAOmHueMeRn_X9iDXt2hsXn8V_yz7-fwEyDjXXKZvs0MCzQopnswSk3G7XmcndY/exec',
     API_TOKEN: 'ANB_RO_AJMER_2026_SEC_91X',
     DRIVE_ARCHIVE_URL: 'https://drive.google.com/drive/folders/19d489obgiZFGq0ADMoaVfCNZH-PnZGvT?usp=drive_link',
-    ALLOWED_HOSTS: ['anubandh-saarthi.netlify.app'],
-    SPLASH_MS: 2800,
+    // Once live on GitHub Pages, you may add ['YOUR_USERNAME.github.io'] here
+    ALLOWED_HOSTS: [],
+    SPLASH_MS: 2600,
     CACHE_TTL_MS: 15 * 60 * 1000,
-    TICKER_INTERVAL_MS: 10000 // Minimum 10 seconds per news item
+    TICKER_INTERVAL_MS: 10000
   };
 
   let PORTAL_DATA = null;
@@ -1099,22 +1031,20 @@
   let SAVED_EMP = null;
   let editingEmpInModal = false;
 
-  // Horizontal looping carousel states
   const CAROUSELS = {
     performers: { items: [], idx: 0 },
     tasks:      { items: [], idx: 0 },
     rulings:    { items: [], idx: 0 }
   };
 
-  // Bottom 10-sec rotating news ticker state
   let TICKER_ITEMS = [];
   let TICKER_IDX = 0;
   let TICKER_TIMER = null;
 
-  /* 1. Domain Lock & Anti-Copy Protection */
+  /* 1. Domain Lock & Anti-Copy */
   (function initSecurity() {
     if (APP_CONFIG.ALLOWED_HOSTS.length > 0 && !APP_CONFIG.ALLOWED_HOSTS.includes(window.location.hostname)) {
-      document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;"><h2>⛔ अनधिकृत डोमेन</h2><p>यह पोर्टल केवल अधिकृत RO अजमेर लिंक पर ही कार्य करता है।</p></div>';
+      document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;"><h2>⛔ Unauthorized Domain</h2><p>यह पोर्टल केवल अधिकृत RO अजमेर लिंक पर ही कार्य करता है।</p></div>';
       throw new Error('Unauthorized host');
     }
     document.addEventListener('contextmenu', e => e.preventDefault());
@@ -1129,7 +1059,7 @@
     });
   })();
 
-  /* 2. Boot + Splash + Vertical Slide Observer + Horizontal Swipe Listeners */
+  /* 2. Boot */
   window.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('headerArchiveLink').href = APP_CONFIG.DRIVE_ARCHIVE_URL;
     document.getElementById('driveArchiveStrip').href = APP_CONFIG.DRIVE_ARCHIVE_URL;
@@ -1139,7 +1069,7 @@
     }
 
     try {
-      const rawEmp = localStorage.getItem('anubandh_emp_quick_v2');
+      const rawEmp = localStorage.getItem('anubandh_emp_quick_v3');
       if (rawEmp) SAVED_EMP = JSON.parse(rawEmp);
     } catch (e) {}
 
@@ -1180,10 +1110,7 @@
   function bindHorizontalSwipe(stageId, key) {
     const el = document.getElementById(stageId);
     let sx = 0, sy = 0;
-    el.addEventListener('touchstart', e => {
-      sx = e.changedTouches[0].clientX;
-      sy = e.changedTouches[0].clientY;
-    }, { passive: true });
+    el.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
     el.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].clientX - sx;
       const dy = e.changedTouches[0].clientY - sy;
@@ -1193,9 +1120,9 @@
     }, { passive: true });
   }
 
-  /* 3. Data Load with 15-Min Cache + Retry */
+  /* 3. Fetch Data with 15-Min Cache + Auto-Retry */
   async function loadPortalData(forceRefresh) {
-    const cacheKey = 'anubandh_cache_v2';
+    const cacheKey = 'anubandh_cache_v3';
     const splashMsg = document.getElementById('splashStatus');
 
     if (!forceRefresh) {
@@ -1216,10 +1143,10 @@
 
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        if (attempt > 1 && splashMsg) splashMsg.textContent = 'कनेक्शन पुनः प्रयास हो रहा है...';
+        if (attempt > 1 && splashMsg) splashMsg.textContent = 'Reconnecting...';
         const resp = await fetch(url);
         const json = await resp.json();
-        if (!json.ok) throw new Error(json.error || 'डेटा लोड नहीं हो सका');
+        if (!json.ok) throw new Error(json.error || 'Data load failed');
         try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: json.data })); } catch (e) {}
         applyPortalData(json.data);
         document.getElementById('errorBanner').style.display = 'none';
@@ -1239,7 +1166,6 @@
     PORTAL_DATA = data;
     const sel = document.getElementById('dateSelect');
     sel.innerHTML = PORTAL_DATA.dates.map(d => `<option value="${esc(d)}">📅 ${formatHindiDate(d)}</option>`).join('');
-
     const urlDate = new URLSearchParams(window.location.search).get('date');
     CURRENT_DATE = (urlDate && PORTAL_DATA.dates.includes(urlDate)) ? urlDate : (PORTAL_DATA.dates[0] || getTodayIST());
     sel.value = CURRENT_DATE;
@@ -1272,81 +1198,80 @@
     onDateChange();
   }
 
-  /* 4. Render All 6 Inshorts Slides + Carousels + 10-Sec Ticker */
+  /* 4. Render All 6 Inshorts Screens */
   function renderAllForDate(dateStr) {
     const hiDate = formatHindiDate(dateStr);
-    document.getElementById('quoteDateChip').textContent = hiDate;
+    document.getElementById('quoteDateChip').textContent = `दिनांक: ${hiDate} • दक्षिणी क्षेत्र, अजमेर`;
     document.getElementById('perfDateTag').textContent = hiDate;
 
-    // Slide 1: PMG Quote
+    // Slide 1: PMG Sir's Sandesh + Portrait Frame
     const quote = PORTAL_DATA.pmgQuotes.find(q => q.date === dateStr);
+    const pmgPhotoRef = (quote && quote.photoId) ? quote.photoId : './avatars/pmg.jpg';
+    document.getElementById('pmgPhotoSlot').innerHTML = renderPortraitFrame(pmgPhotoRef, 'श्री दिनेश कुमार शर्मा', 'pmg-photo-size', 'gold', 'PMG');
+
     if (quote) {
-      document.getElementById('quoteText').textContent = quote.quoteText;
+      document.getElementById('quoteText').textContent = `“${quote.quoteText}”`;
       document.getElementById('quoteAuthor').textContent = `— ${quote.authorTitle}`;
       document.getElementById('likeCount').textContent = quote.likeCount;
       const liked = localStorage.getItem('liked_quote_' + dateStr) === '1';
       document.getElementById('likeBtn').classList.toggle('liked', liked);
-      document.getElementById('likeLabel').textContent = liked ? 'पसंद किया गया' : 'पसंद करें';
+      document.getElementById('likeLabel').textContent = liked ? 'Liked' : 'Like करें';
     } else {
-      document.getElementById('quoteText').textContent = 'इस तिथि के लिए पीएमजी महोदय का संदेश अभी अपडेट नहीं हुआ है।';
-      document.getElementById('quoteAuthor').textContent = '— पोस्टमास्टर जनरल कार्यालय, दक्षिणी क्षेत्र, अजमेर';
+      document.getElementById('quoteText').textContent = 'इस तिथि के लिए संदेश अभी अपडेट नहीं हुआ है।';
+      document.getElementById('quoteAuthor').textContent = '— श्री दिनेश कुमार शर्मा, पोस्टमास्टर जनरल, दक्षिणी क्षेत्र, अजमेर';
       document.getElementById('likeCount').textContent = '0';
     }
 
     // Slide 2: Weekly Star
     if (PORTAL_DATA.weeklyStar && PORTAL_DATA.weeklyStar.length > 0) {
       const ws = PORTAL_DATA.weeklyStar[0];
-      document.getElementById('weeklyLabel').textContent = ws.weekLabel || 'सप्ताह के सितारे';
+      document.getElementById('weeklyLabel').textContent = ws.weekLabel || 'Weekly Champion';
       document.getElementById('weeklyContainer').innerHTML = `
-        <div class="story-ring-gold">${renderAvatar(ws.photoId, ws.name, 'avatar-xl')}</div>
-        <h3 style="margin:4px 0 0;font-size:21px;font-weight:800;color:#FFF;">${esc(ws.name)}</h3>
-        <div style="font-size:13.5px;color:#FDE68A;font-weight:700;">${esc(ws.designation)} • ${esc(ws.office)} (${esc(ws.division)})</div>
-        <p style="margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,0.94);background:rgba(255,255,255,0.1);padding:12px 14px;border-radius:14px;line-height:1.5;">${esc(ws.highlights)}</p>`;
+        ${renderPortraitFrame(ws.photoId, ws.name, 'weekly-photo-size', 'gold')}
+        <h3 style="margin:4px 0 0;font-size:20px;font-weight:800;color:#FFF;line-height:1.2;">${esc(ws.name)}</h3>
+        <div style="font-size:13px;color:#FDE68A;font-weight:700;">${esc(ws.designation)} • ${esc(ws.office)} (${esc(ws.division)})</div>
+        <p class="weekly-highlights">${esc(ws.highlights)}</p>`;
     } else {
-      document.getElementById('weeklyContainer').innerHTML = '<div class="empty-msg" style="background:rgba(255,255,255,0.12);color:#FEF08A;border-color:rgba(250,204,21,0.4);">साप्ताहिक शीर्ष प्रदर्शनकर्ता की जानकारी शीघ्र अपडेट होगी।</div>';
+      document.getElementById('weeklyContainer').innerHTML = '<div class="empty-msg" style="background:rgba(255,255,255,0.12);color:#FEF08A;border-color:rgba(250,204,21,0.4);">Weekly Star की जानकारी शीघ्र अपडेट होगी।</div>';
     }
 
-    // Slide 3: Daily Top 3 Performers (Looping Horizontal)
+    // Slides 3, 4, 5: Horizontal Carousels
     CAROUSELS.performers.items = PORTAL_DATA.dailyPerformers.filter(p => p.date === dateStr);
     CAROUSELS.performers.idx = 0;
     renderCarousel('performers');
 
-    // Slide 4: Today's Tasks (Looping Horizontal)
     CAROUSELS.tasks.items = PORTAL_DATA.dailyTasks.filter(t => t.date === dateStr);
     CAROUSELS.tasks.idx = 0;
     renderCarousel('tasks');
 
-    // Slide 5: Rulings & Bites (Looping Horizontal)
     CAROUSELS.rulings.items = PORTAL_DATA.rulings.filter(r => r.date === dateStr);
     CAROUSELS.rulings.idx = 0;
     renderCarousel('rulings');
 
-    // Slide 6: External Google Forms Hub
+    // Slide 6: External Google Forms
     const fHub = PORTAL_DATA.formsHub || [];
     document.getElementById('extFormsWrap').style.display = fHub.length ? 'block' : 'none';
     document.getElementById('formsHubContainer').innerHTML = fHub.map(f => `
       <a class="ext-form-card" href="${esc(f.url)}" target="_blank" rel="noopener">
         <div>
           <span class="cat-pill" style="margin-bottom:3px;">${esc(f.badge)}</span>
-          <div style="font-size:14.5px;font-weight:800;color:var(--ink);">${esc(f.title)}</div>
+          <div style="font-size:14px;font-weight:800;color:var(--ink);">${esc(f.title)}</div>
           <div style="font-size:12.5px;color:var(--slate);">${esc(f.description)}</div>
         </div>
-        <span style="font-weight:900;color:var(--post-crimson);font-size:18px;">↗</span>
+        <span style="font-weight:900;color:var(--maroon-800);font-size:18px;">↗</span>
       </a>`).join('');
 
-    // Pre-fill previous working date for Task Report
     const dIdx = PORTAL_DATA.dates.indexOf(dateStr);
     document.getElementById('taskDateInput').value = (dIdx >= 0 && PORTAL_DATA.dates[dIdx + 1]) ? PORTAL_DATA.dates[dIdx + 1] : dateStr;
 
-    // Build Bottom 10-Sec Two-Liner News Ticker
     buildNewsTicker(dateStr);
   }
 
-  /* 5. Reusable Looping Horizontal Carousel with Progress Bars */
+  /* 5. Looping Horizontal Carousels */
   function rotateCarousel(key, step) {
     const c = CAROUSELS[key];
     if (!c.items.length) return;
-    c.idx = (c.idx + step + c.items.length) % c.items.length; // Circular rotation
+    c.idx = (c.idx + step + c.items.length) % c.items.length;
     renderCarousel(key);
   }
 
@@ -1366,71 +1291,68 @@
     if (!c.items.length) {
       barsEl.innerHTML = '';
       countEl.textContent = '0 / 0';
-      stageEl.innerHTML = '<div class="empty-msg">इस तिथि के लिए अभी कोई प्रविष्टि उपलब्ध नहीं है।</div>';
+      stageEl.innerHTML = '<div class="empty-msg">इस तिथि के लिए अभी कोई डेटा उपलब्ध नहीं है।</div>';
       return;
     }
 
-    // Render top horizontal bars showing total side pages & active page
     barsEl.innerHTML = c.items.map((_, i) =>
-      `<div class="h-bar ${i === c.idx ? 'active' : ''}" onclick="jumpCarousel('${key}', ${i})" title="पेज ${i + 1}"></div>`
+      `<div class="h-bar ${i === c.idx ? 'active' : ''}" onclick="jumpCarousel('${key}', ${i})"></div>`
     ).join('');
     countEl.textContent = `${c.idx + 1} / ${c.items.length}`;
 
     const item = c.items[c.idx];
 
     if (key === 'performers') {
-      const rankLabels = { 1: '🥇 प्रथम स्थान', 2: '🥈 द्वितीय स्थान', 3: '🥉 तृतीय स्थान' };
+      const rankLabels = { 1: '🥇 Rank #1 • प्रथम स्थान', 2: '🥈 Rank #2 • द्वितीय स्थान', 3: '🥉 Rank #3 • तृतीय स्थान' };
+      const frameTone = item.rank === 1 ? 'gold' : (item.rank === 2 ? 'silver' : 'bronze');
       stageEl.innerHTML = `
         <div class="perf-spotlight h-anim">
-          <div class="story-ring-red">${renderAvatar(item.photoId, item.name, 'avatar-lg')}</div>
-          <span class="medal-pill">${rankLabels[item.rank] || ('स्थान #' + item.rank)}</span>
-          <div style="font-size:20px;font-weight:800;color:var(--ink);line-height:1.2;">${esc(item.name)}</div>
-          <div style="font-size:13.5px;color:var(--slate);font-weight:700;">${esc(item.designation)} • ${esc(item.office)}</div>
-          <span class="slide-chip">मंडल: ${esc(item.division)}</span>
+          ${renderPortraitFrame(item.photoId, item.name, 'perf-photo-size', frameTone)}
+          <span class="medal-pill">${rankLabels[item.rank] || ('Rank #' + item.rank)}</span>
+          <div style="font-size:19px;font-weight:800;color:var(--ink);line-height:1.2;">${esc(item.name)}</div>
+          <div style="font-size:13px;color:var(--slate);font-weight:700;">${esc(item.designation)} • ${esc(item.office)}</div>
+          <span class="slide-chip">Division: ${esc(item.division)}</span>
           <div class="perf-box">${esc(item.details)}</div>
         </div>`;
     } else if (key === 'tasks') {
       stageEl.innerHTML = `
         <div class="task-hero-box h-anim">
-          <div class="task-num-badge">🎯 कार्य <span class="num">${esc(item.taskNo || (c.idx + 1))}</span></div>
-          <h3 style="margin:0 0 8px;font-size:19px;font-weight:800;color:var(--ink);line-height:1.35;">${esc(item.title)}</h3>
-          <p style="margin:0;font-size:15.5px;color:var(--slate);line-height:1.6;">${esc(item.details)}</p>
-          ${item.refLink ? `<div class="btn-pair"><a class="chip-btn chip-view" href="${esc(item.refLink)}" target="_blank" rel="noopener">📎 संदर्भ सामग्री खोलें</a></div>` : ''}
+          <div class="task-num-badge">🎯 Task #<span class="num">${esc(item.taskNo || (c.idx + 1))}</span></div>
+          <h3 style="margin:0 0 8px;font-size:18.5px;font-weight:800;color:var(--ink);line-height:1.35;">${esc(item.title)}</h3>
+          <p style="margin:0;font-size:15px;color:var(--slate);line-height:1.6;">${esc(item.details)}</p>
+          ${item.refLink ? `<div class="btn-pair"><a class="chip-btn chip-view" href="${esc(item.refLink)}" target="_blank" rel="noopener">📎 Reference Guide खोलें</a></div>` : ''}
         </div>`;
     } else if (key === 'rulings') {
       stageEl.innerHTML = `
         <div class="bite-hero-box h-anim">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span class="cat-pill">${esc(item.category)}</span>
-            <span style="font-size:12px;font-weight:800;color:var(--muted);" class="num">बाइट #${esc(item.biteNo || (c.idx + 1))}</span>
+            <span style="font-size:12px;font-weight:800;color:var(--muted);" class="num">Bite #${esc(item.biteNo || (c.idx + 1))}</span>
           </div>
-          <h3 style="margin:0 0 8px;font-size:18.5px;font-weight:800;color:var(--ink);line-height:1.35;">${esc(item.title)}</h3>
-          <p style="margin:0;font-size:15px;color:var(--slate);line-height:1.6;">${esc(item.summary)}</p>
+          <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.35;">${esc(item.title)}</h3>
+          <p style="margin:0;font-size:14.5px;color:var(--slate);line-height:1.6;">${esc(item.summary)}</p>
           ${item.pdfLink ? `
             <div class="btn-pair">
-              <a class="chip-btn chip-view" href="${esc(item.pdfLink)}" target="_blank" rel="noopener">👁️ देखें (View)</a>
-              <a class="chip-btn chip-dl" href="${esc(toDriveDownloadUrl(item.pdfLink))}" target="_blank" rel="noopener">⬇️ डाउनलोड करें</a>
+              <a class="chip-btn chip-view" href="${esc(item.pdfLink)}" target="_blank" rel="noopener">👁️ View PDF</a>
+              <a class="chip-btn chip-dl" href="${esc(toDriveDownloadUrl(item.pdfLink))}" target="_blank" rel="noopener">⬇️ Download</a>
             </div>` : ''}
         </div>`;
     }
   }
 
-  /* 6. Bottom 10-Second Two-Liner Information / News Ticker */
+  /* 6. Rounded 10-Second News Box (Reads directly from News_Ticker sheet tab) */
   function buildNewsTicker(dateStr) {
-    const list = [];
-    const ruls = PORTAL_DATA.rulings.filter(r => r.date === dateStr);
-    const tks = PORTAL_DATA.dailyTasks.filter(t => t.date === dateStr);
-    const perfs = PORTAL_DATA.dailyPerformers.filter(p => p.date === dateStr);
-
-    ruls.forEach(r => list.push({ tag: '📘 नियम अपडेट', text: `${r.title} — ${r.summary}` }));
-    tks.forEach(t => list.push({ tag: '🎯 आज का कार्य', text: `${t.title}: ${t.details}` }));
-    if (perfs[0]) {
-      list.push({ tag: '🏆 गौरव समाचार', text: `गत कार्यदिवस के शीर्ष विजेता: ${perfs[0].name} (${perfs[0].office}, ${perfs[0].division}) — ${perfs[0].details}` });
+    const sheetNews = (PORTAL_DATA.newsTicker || []).filter(n => n.date === dateStr || n.date === 'ALL');
+    if (sheetNews.length > 0) {
+      TICKER_ITEMS = sheetNews.map(n => ({ tag: '📢 ' + n.tag, text: n.text }));
+    } else {
+      // Smart fallback if News_Ticker tab has no entries yet
+      const fallback = [];
+      PORTAL_DATA.rulings.filter(r => r.date === dateStr).forEach(r => fallback.push({ tag: '📘 Ruling', text: `${r.title} — ${r.summary}` }));
+      PORTAL_DATA.dailyTasks.filter(t => t.date === dateStr).forEach(t => fallback.push({ tag: '🎯 Daily Task', text: `${t.title}: ${t.details}` }));
+      fallback.push({ tag: '📢 अनुबंध सूचना', text: 'कृपया कल के पूर्ण किए गए कार्यों की Task Report आज अवश्य सबमिट करें।' });
+      TICKER_ITEMS = fallback;
     }
-    list.push({ tag: '📢 अनुबंध सूचना', text: 'कृपया कल के पूर्ण किए गए कार्यों की प्रगति एवं लाभ रिपोर्ट आज अवश्य सबमिट करें।' });
-    list.push({ tag: '💡 सुझाव मंच', text: 'अजमेर क्षेत्र के सभी कर्मचारी अपने उपयोगी विचार या तकनीकी समस्या सीधे RO अजमेर को भेज सकते हैं।' });
-
-    TICKER_ITEMS = list;
     TICKER_IDX = 0;
     startTickerLoop();
   }
@@ -1456,17 +1378,11 @@
     const item = TICKER_ITEMS[TICKER_IDX];
     document.getElementById('tickerTag').textContent = item.tag;
     document.getElementById('tickerCounter').textContent = `${TICKER_IDX + 1} / ${TICKER_ITEMS.length}`;
-
     const textEl = document.getElementById('tickerText');
     textEl.style.animation = 'none';
     void textEl.offsetWidth;
     textEl.textContent = item.text;
-    textEl.style.animation = 'tickerIn 0.45s ease';
-
-    const bar = document.getElementById('tickerBar');
-    bar.classList.remove('run');
-    void bar.offsetWidth;
-    bar.classList.add('run');
+    textEl.style.animation = 'newsFade 0.45s ease';
   }
 
   /* 7. PMG Quote Like */
@@ -1481,7 +1397,7 @@
 
     localStorage.setItem('liked_quote_' + CURRENT_DATE, '1');
     btn.classList.add('liked');
-    document.getElementById('likeLabel').textContent = 'पसंद किया गया';
+    document.getElementById('likeLabel').textContent = 'Liked';
     document.getElementById('likeCount').textContent = currentNum + 1;
 
     try {
@@ -1509,7 +1425,7 @@
     }
   }
 
-  /* 8. Modals & Employee Profile Auto-Save */
+  /* 8. Modals with Cascading Office_Master Selector (Division -> Sub-Division -> Office + Type) */
   function openFormModal(modalId) {
     const type = modalId.replace('Modal', '');
     editingEmpInModal = !(SAVED_EMP && SAVED_EMP.employeeId);
@@ -1521,42 +1437,101 @@
   function renderEmpSlot(type) {
     const slot = document.getElementById('empSlot_' + type);
     if (!editingEmpInModal && SAVED_EMP && SAVED_EMP.employeeId) {
+      const typeTag = SAVED_EMP.officeType ? ` [${SAVED_EMP.officeType}]` : '';
+      const subTag = SAVED_EMP.subDivision ? ` • ${SAVED_EMP.subDivision}` : '';
       slot.innerHTML = `
         <div class="saved-emp-chip">
           <div>
             <strong>👤 ${esc(SAVED_EMP.employeeName)}</strong> (<span class="num">${esc(SAVED_EMP.employeeId)}</span>)<br/>
-            <span style="color:var(--slate);font-size:12px;">${esc(SAVED_EMP.designation)} • ${esc(SAVED_EMP.officeName)} (${esc(SAVED_EMP.division)})</span>
+            <span style="color:var(--slate);font-size:12px;">${esc(SAVED_EMP.designation)} • ${esc(SAVED_EMP.officeName)}${esc(typeTag)}${esc(subTag)} (${esc(SAVED_EMP.division)})</span>
           </div>
-          <button type="button" style="border:1px solid #86EFAC;background:#fff;color:#15803D;border-radius:8px;padding:4px 9px;font-weight:700;cursor:pointer;" onclick="toggleEditEmp('${type}')">बदलें</button>
+          <button type="button" style="border:1px solid #86EFAC;background:#fff;color:#15803D;border-radius:8px;padding:4px 9px;font-weight:700;cursor:pointer;" onclick="toggleEditEmp('${type}')">Edit</button>
         </div>`;
       return;
     }
 
     const e = SAVED_EMP || {};
-    const divs = ['Ajmer','Beawar','Bhilwara','Chittorgarh','Dungarpur','Kota','Tonk','Udaipur','RMS J Division','RO Ajmer'];
-    const divLabels = {
-      'Ajmer':'अजमेर (Ajmer)', 'Beawar':'ब्यावर (Beawar)', 'Bhilwara':'भीलवाड़ा (Bhilwara)',
-      'Chittorgarh':'चित्तौड़गढ़ (Chittorgarh)', 'Dungarpur':'डूंगरपुर (Dungarpur)', 'Kota':'कोटा (Kota)',
-      'Tonk':'टोंक (Tonk)', 'Udaipur':'उदयपुर (Udaipur)', 'RMS J Division':'आरएमएस जे मंडल', 'RO Ajmer':'क्षेत्रीय कार्यालय अजमेर'
-    };
+    const master = (PORTAL_DATA && PORTAL_DATA.officeMaster) ? PORTAL_DATA.officeMaster : [];
+    const defaultDivs = ['Ajmer','Beawar','Bhilwara','Chittorgarh','Dungarpur','Jhalawar','Kota','Rajsamand','Tonk','Udaipur','RMS J Division','RO Ajmer'];
+    const masterDivs = Array.from(new Set(master.map(o => o.div)));
+    const divs = masterDivs.length ? masterDivs.sort() : defaultDivs;
+
     slot.innerHTML = `
       <div class="emp-fields-box">
-        <div style="font-size:12.5px;font-weight:800;color:var(--post-crimson);margin-bottom:6px;">👤 कर्मचारी विवरण (एक बार भरने पर स्वतः सेव रहेगा)</div>
+        <div style="font-size:12.5px;font-weight:800;color:var(--maroon-800);margin-bottom:6px;">👤 Employee Details (एक बार भरने पर Auto-Save रहेगा)</div>
         <div class="emp-grid-2">
-          <div class="fg"><label>कर्मचारी आईडी *</label><input type="text" id="empId_${type}" class="num" inputmode="numeric" maxlength="12" value="${esc(e.employeeId || '')}" placeholder="10256740" /></div>
-          <div class="fg"><label>आपका नाम *</label><input type="text" id="empName_${type}" value="${esc(e.employeeName || '')}" placeholder="पूरा नाम" /></div>
+          <div class="fg"><label>Employee ID *</label><input type="text" id="empId_${type}" class="num" inputmode="numeric" maxlength="12" value="${esc(e.employeeId || '')}" placeholder="10256740" /></div>
+          <div class="fg"><label>Full Name *</label><input type="text" id="empName_${type}" value="${esc(e.employeeName || '')}" placeholder="आपका नाम" /></div>
         </div>
         <div class="emp-grid-2">
-          <div class="fg"><label>पदनाम *</label><input type="text" id="empDesig_${type}" value="${esc(e.designation || '')}" placeholder="SPM / PA / BPM" /></div>
-          <div class="fg"><label>मंडल *</label>
-            <select id="empDiv_${type}">
-              <option value="">-- मंडल चुनें --</option>
-              ${divs.map(d => `<option value="${d}" ${e.division === d ? 'selected' : ''}>${divLabels[d]}</option>`).join('')}
+          <div class="fg"><label>Designation *</label><input type="text" id="empDesig_${type}" value="${esc(e.designation || '')}" placeholder="SPM / PA / BPM" /></div>
+          <div class="fg"><label>Division *</label>
+            <select id="empDiv_${type}" onchange="onDivChange('${type}')">
+              <option value="">-- Select Division --</option>
+              ${divs.map(d => `<option value="${esc(d)}" ${e.division === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
             </select>
           </div>
         </div>
-        <div class="fg" style="margin-bottom:0;"><label>डाकघर / कार्यालय का नाम *</label><input type="text" id="empOffice_${type}" value="${esc(e.officeName || '')}" placeholder="उदा. ब्यावर प्रधान डाकघर" /></div>
+        <div class="emp-grid-2">
+          <div class="fg"><label>Sub-Division *</label>
+            <select id="empSubDiv_${type}" onchange="onSubDivChange('${type}')">
+              <option value="">-- Select Sub-Division --</option>
+            </select>
+          </div>
+          <div class="fg"><label>Office Type *</label>
+            <select id="empType_${type}">
+              <option value="SO" ${e.officeType === 'SO' ? 'selected' : ''}>SO (Sub Office)</option>
+              <option value="BO" ${e.officeType === 'BO' ? 'selected' : ''}>BO (Branch Office)</option>
+              <option value="HO" ${e.officeType === 'HO' ? 'selected' : ''}>HO (Head Office)</option>
+              <option value="DO" ${e.officeType === 'DO' ? 'selected' : ''}>DO (Divisional Office)</option>
+              <option value="RO" ${e.officeType === 'RO' ? 'selected' : ''}>RO (Regional Office)</option>
+              <option value="RMS" ${e.officeType === 'RMS' ? 'selected' : ''}>RMS / Hub</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg" style="margin-bottom:0;">
+          <label>Office Name (चुनें या टाइप करें) *</label>
+          <input type="text" id="empOffice_${type}" list="officeList_${type}" value="${esc(e.officeName || '')}" placeholder="Select or type Office Name..." oninput="onOfficePick('${type}')" />
+          <datalist id="officeList_${type}"></datalist>
+        </div>
       </div>`;
+
+    if (e.division) onDivChange(type, e.subDivision, e.officeName);
+  }
+
+  function onDivChange(type, presetSub, presetOffice) {
+    const divVal = document.getElementById('empDiv_' + type).value;
+    const master = (PORTAL_DATA && PORTAL_DATA.officeMaster) ? PORTAL_DATA.officeMaster : [];
+    const filtered = master.filter(o => o.div === divVal);
+    const subDivs = Array.from(new Set(filtered.map(o => o.subDiv).filter(Boolean))).sort();
+
+    const subSel = document.getElementById('empSubDiv_' + type);
+    subSel.innerHTML = `<option value="">-- All / Select Sub-Division --</option>` +
+      subDivs.map(s => `<option value="${esc(s)}" ${presetSub === s ? 'selected' : ''}>${esc(s)}</option>`).join('') +
+      `<option value="Other" ${presetSub === 'Other' ? 'selected' : ''}>Other / Direct</option>`;
+
+    onSubDivChange(type, presetOffice);
+  }
+
+  function onSubDivChange(type, presetOffice) {
+    const divVal = document.getElementById('empDiv_' + type).value;
+    const subVal = document.getElementById('empSubDiv_' + type).value;
+    const master = (PORTAL_DATA && PORTAL_DATA.officeMaster) ? PORTAL_DATA.officeMaster : [];
+    const offices = master.filter(o => o.div === divVal && (!subVal || subVal === 'Other' || o.subDiv === subVal));
+
+    const dl = document.getElementById('officeList_' + type);
+    dl.innerHTML = offices.map(o => `<option value="${esc(o.name)}"></option>`).join('');
+    if (presetOffice) document.getElementById('empOffice_' + type).value = presetOffice;
+  }
+
+  function onOfficePick(type) {
+    const nameVal = (document.getElementById('empOffice_' + type).value || '').trim().toLowerCase();
+    const master = (PORTAL_DATA && PORTAL_DATA.officeMaster) ? PORTAL_DATA.officeMaster : [];
+    const match = master.find(o => o.name.toLowerCase() === nameVal);
+    if (match) {
+      if (match.type) document.getElementById('empType_' + type).value = match.type;
+      if (match.subDiv) document.getElementById('empSubDiv_' + type).value = match.subDiv;
+    }
   }
 
   function toggleEditEmp(type) { editingEmpInModal = true; renderEmpSlot(type); }
@@ -1567,19 +1542,21 @@
       employeeId: (document.getElementById('empId_' + type)?.value || '').trim(),
       employeeName: (document.getElementById('empName_' + type)?.value || '').trim(),
       designation: (document.getElementById('empDesig_' + type)?.value || '').trim(),
-      officeName: (document.getElementById('empOffice_' + type)?.value || '').trim(),
-      division: (document.getElementById('empDiv_' + type)?.value || '').trim()
+      division: (document.getElementById('empDiv_' + type)?.value || '').trim(),
+      subDivision: (document.getElementById('empSubDiv_' + type)?.value || '').trim(),
+      officeType: (document.getElementById('empType_' + type)?.value || '').trim(),
+      officeName: (document.getElementById('empOffice_' + type)?.value || '').trim()
     };
     if (!emp.employeeId || !emp.employeeName || !emp.designation || !emp.officeName || !emp.division) return null;
     SAVED_EMP = emp;
-    try { localStorage.setItem('anubandh_emp_quick_v2', JSON.stringify(emp)); } catch (e) {}
+    try { localStorage.setItem('anubandh_emp_quick_v3', JSON.stringify(emp)); } catch (e) {}
     return emp;
   }
 
   async function submitForm(type) {
     const statusId = type + 'Status', btnId = type + 'Btn';
     const emp = readAndSaveEmpFromModal(type);
-    if (!emp) return showStatus(statusId, 'कृपया अपनी कर्मचारी आईडी, नाम, पदनाम, कार्यालय और मंडल सही से भरें।', false);
+    if (!emp) return showStatus(statusId, 'कृपया Employee ID, Name, Designation, Division और Office Name भरें।', false);
 
     const payload = { ...emp };
     if (type === 'task') {
@@ -1600,18 +1577,18 @@
       payload.issueType = document.getElementById('issueTypeInput').value;
       payload.priority = document.getElementById('issuePriorityInput').value;
       payload.description = document.getElementById('issueDescInput').value.trim();
-      if (!payload.description) return showStatus(statusId, 'कृपया अपनी समस्या का विवरण लिखें।', false);
+      if (!payload.description) return showStatus(statusId, 'कृपया समस्या का पूरा विवरण लिखें।', false);
     }
 
     const btn = document.getElementById(btnId);
     const oldText = btn.textContent;
-    btn.disabled = true; btn.textContent = 'सेव हो रहा है...';
+    btn.disabled = true; btn.textContent = 'Saving...';
 
     try {
       const res = await postApi(payload);
       if (res.ok) {
         editingEmpInModal = false; renderEmpSlot(type);
-        showStatus(statusId, `✅ ${res.message} संदर्भ संख्या (ID): ${res.id}`, true);
+        showStatus(statusId, `✅ ${res.message} Reference ID: ${res.id}`, true);
         if (type === 'task') { document.getElementById('taskDoneInput').value = ''; document.getElementById('taskBenefitInput').value = ''; }
         if (type === 'idea') { document.getElementById('ideaDetailsInput').value = ''; document.getElementById('ideaBenefitInput').value = ''; }
         if (type === 'issue') { document.getElementById('issueDescInput').value = ''; }
@@ -1619,17 +1596,37 @@
         showStatus(statusId, res.error || 'सबमिट नहीं हो सका।', false);
       }
     } catch (e) {
-      showStatus(statusId, 'नेटवर्क त्रुटि: कृपया इंटरनेट जांच कर पुनः प्रयास करें।', false);
+      showStatus(statusId, 'Network error: कृपया इंटरनेट जांच कर पुनः प्रयास करें।', false);
     } finally {
       btn.disabled = false; btn.textContent = oldText;
     }
   }
 
-  /* 9. Admin WhatsApp Copy & Helpers */
+  /* 9. Framed Portrait Renderer & Helpers */
+  function renderPortraitFrame(photoRef, name, sizeClass, tone, customFallback) {
+    const initials = customFallback || (name || 'डा').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const raw = String(photoRef || '').trim();
+    let imgUrl = '';
+    if (/^(\.\/|\/|https?:\/\/)/i.test(raw)) {
+      imgUrl = raw;
+    } else if (raw && !raw.startsWith('SAMPLE_') && raw.length > 15) {
+      imgUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(raw)}&sz=w320`;
+    }
+
+    const innerHtml = imgUrl
+      ? `<img class="portrait-img" src="${esc(imgUrl)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=portrait-fallback style=font-size:26px;>${esc(initials)}</div>'" />`
+      : `<div class="portrait-fallback" style="font-size:26px;">${esc(initials)}</div>`;
+
+    return `
+      <div class="portrait-frame ${tone || 'gold'}">
+        <div class="portrait-frame-inner ${sizeClass}">${innerHtml}</div>
+      </div>`;
+  }
+
   function copyWhatsAppUpdate() {
     const shareUrl = `${window.location.origin}${window.location.pathname}?date=${CURRENT_DATE}`;
-    const msg = `📮 *अनुबंध सारथी — दक्षिणी क्षेत्र, अजमेर*\n📅 *दिनांक:* ${formatHindiDate(CURRENT_DATE)}\n\n✨ पीएमजी महोदय का आज का संदेश\n👑 साप्ताहिक व गत दिवस के शीर्ष प्रदर्शनकर्ता\n🎯 आज के अनुबंध कार्य एवं कल की रिपोर्ट\n📘 आज के नियम एवं जानकारी बाइट्स\n💡 सुझाव एवं समस्या समाधान\n\n👉 *आज का पेज खोलें:* ${shareUrl}\n\n— क्षेत्रीय कार्यालय, अजमेर (भारतीय डाक)`;
-    navigator.clipboard.writeText(msg).then(() => alert('व्हाट्सएप संदेश कॉपी हो गया!'));
+    const msg = `📮 *अनुबंध सारथी — दक्षिणी क्षेत्र, अजमेर*\n📅 *दिनांक:* ${formatHindiDate(CURRENT_DATE)}\n\n✨ पोस्टमास्टर जनरल महोदय श्री दिनेश कुमार शर्मा का संदेश\n👑 Weekly Star एवं गत दिवस के Top 3 Performers\n🎯 आज के अनुबंध कार्य एवं कल की Task Report\n📘 आज के Rulings & Info Bites\n💡 Idea / Suggestion एवं Complaint (Ticket ID)\n\n👉 *आज का पेज खोलें:* ${shareUrl}\n\n— क्षेत्रीय कार्यालय, अजमेर (India Post)`;
+    navigator.clipboard.writeText(msg).then(() => alert('WhatsApp message copied!'));
   }
 
   async function postApi(bodyObj) {
@@ -1640,21 +1637,6 @@
       body: JSON.stringify(bodyObj)
     });
     return await r.json();
-  }
-
-  function renderAvatar(photoId, name, cls) {
-    const initials = (name || 'डा').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    const raw = String(photoId || '').trim();
-    let imgUrl = '';
-    if (/^(\.\/|\/|https?:\/\/)/i.test(raw)) {
-      imgUrl = raw;
-    } else if (raw && !raw.startsWith('SAMPLE_') && raw.length > 15) {
-      imgUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(raw)}&sz=w240`;
-    }
-    if (imgUrl) {
-      return `<img class="${cls}" src="${esc(imgUrl)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=${cls}>${esc(initials)}</div>'" />`;
-    }
-    return `<div class="${cls}">${esc(initials)}</div>`;
   }
 
   function toDriveDownloadUrl(url) {
